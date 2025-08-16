@@ -51,6 +51,7 @@ class ProjectController extends Controller
         $inProgress = $project->tasks()->where('stage', 'in_progress')->get();
         $done       = $project->tasks()->where('stage', 'done')->get();   // ← جديد
 
+
         return view('projects.show', compact('projects', 'project', 'todo', 'inProgress', 'done'));
     }
 }

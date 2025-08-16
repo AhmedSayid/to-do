@@ -18,4 +18,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/projects/{project}/tasks', [TaskController::class, 'store'])->name('tasks.store');
     Route::post('/projects/{project}/tasks/reorder', [TaskController::class, 'reorder'])->name('tasks.reorder');
+    Route::delete('/projects/{project}/tasks/{task}', [TaskController::class, 'destroy'])
+        ->name('tasks.destroy');
 });

@@ -53,10 +53,22 @@ class TaskController extends Controller
         DB::transaction(function () use ($payload, $project) {
             foreach ($payload['task_ids'] as $i => $taskId) {
                 Task::where('id', $taskId)->where('project_id', $project->id)
-                    ->update(['stage' => $payload['stage'], 'position' => $i + 1]);
+                    ->update([
+                        'stage'    => $payload['stage'],
+                        'position' => $i + 1,
+                    ]);
             }
         });
 
+        return response()->json(['ok' => true]);
+    }
+
+    public function destroy(Project $project, Task $task)
+    {
+        abort_unless($project->user_id === Auth::id(), 403);
+        abort_unless($task->project_id === $project->id, 403);
+
+        $task->delete();
         return response()->json(['ok' => true]);
     }
 }
